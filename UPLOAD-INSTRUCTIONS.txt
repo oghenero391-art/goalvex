@@ -1,0 +1,1 @@
+On GitHub, open branch foundation/phase-1. Replace the existing root files index.html, script.js and styles.css with the matching files in this ZIP. Do not upload the ZIP itself and do not change any other files. The HTML references script.js?v=2 and styles.css?v=2 to avoid stale browser cache. After committing, wait for GitHub Pages to deploy, then reload the website.
