@@ -1,5 +1,16 @@
-GOALVEX Discover interaction update
+GOALVEX DISCOVER UPDATE
 
-Replace the existing index.html, script.js and styles.css in the foundation/phase-1 branch with these three files. Keep all other repository files unchanged.
+Files in this package:
+- index.html
+- styles.css
+- script.js
 
-This update makes the Fixtures, Statistics, and Clubs & Players cards open working information panels. It is a front-end interaction update only: it does not connect a football data provider or display live scores or real player statistics. The panels clearly state that verified data is not connected yet.
+Install:
+1. Open the goalvex repository on GitHub.
+2. Select branch foundation/phase-1.
+3. Replace the existing index.html, styles.css and script.js with the matching files from this package.
+4. Commit the changes to foundation/phase-1.
+5. Open the GitHub Pages website and refresh it.
+
+Important:
+This is a responsive front-end interaction update only. It does not connect a football data provider, create a backend, provide verified live scores, or enable licensed match streaming. The interface clearly indicates that data is not connected.

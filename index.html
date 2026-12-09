@@ -1,49 +1,89 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d0a">
-<title>GOALVEX | Every Match. Every Goal. Everywhere.</title>
-<link rel="stylesheet" href="styles.css?v=2">
-<script src="script.js?v=2" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07100b">
+  <meta name="description" content="GOALVEX — Every Match. Every Goal. Everywhere.">
+  <title>GOALVEX — Football, everywhere</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-  <a class="logo" href="#">GOAL<span>VEX</span></a>
-  <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
-  <nav id="primary-navigation" class="primary-navigation">
-    <a href="#matches">Matches</a><a href="#discover">Discover</a><a href="#about">About</a>
-  </nav>
-</header>
-<main>
-<section class="hero">
-  <p class="eyebrow">THE WORLD OF FOOTBALL, IN ONE PLACE</p>
-  <h1>Every Match.<br><span>Every Goal.</span><br>Everywhere.</h1>
-  <p class="hero-copy">Follow the teams, players and competitions you love. Your football experience starts here.</p>
-  <a href="#matches" class="button">Explore Football <span>→</span></a>
-</section>
-<section id="matches" class="content-section">
-  <div class="section-heading"><div><p class="eyebrow">STAY IN THE GAME</p><h2>Match Centre</h2></div><span class="status-label">DATA PROVIDER NOT CONNECTED</span></div>
-  <article class="match-card"><div class="match-card-icon">⚽</div><div><h3>Your football, at a glance.</h3><p class="muted">Fixtures, verified live scores and match information will appear here once a trusted football data provider is connected.</p></div></article>
-  <p class="data-note">GOALVEX does not display unverified or invented scores.</p>
-</section>
-<section id="discover" class="content-section discover-section">
-  <p class="eyebrow">BUILT FOR FOOTBALL FANS</p><h2>Discover the game</h2>
-  <div class="feature-grid">
-    <button class="feature-card" type="button" data-feature="fixtures"><span class="feature-icon">📅</span><h3>Fixtures</h3><p>Find upcoming matches and competition schedules.</p><span class="card-action">Open fixtures →</span></button>
-    <button class="feature-card" type="button" data-feature="statistics"><span class="feature-icon">📊</span><h3>Statistics</h3><p>Explore team and player performance data.</p><span class="card-action">Open statistics →</span></button>
-    <button class="feature-card" type="button" data-feature="clubs"><span class="feature-icon">🏟️</span><h3>Clubs &amp; players</h3><p>Follow the clubs and players that matter to you.</p><span class="card-action">Explore clubs →</span></button>
-  </div>
-  <section id="feature-panel" class="feature-panel" hidden aria-live="polite">
-    <div class="panel-heading"><div><p class="eyebrow">GOALVEX DISCOVER</p><h3 id="panel-title">Fixtures</h3></div><button id="close-panel" class="close-panel" type="button" aria-label="Close section">×</button></div>
-    <p id="panel-description" class="muted"></p>
-    <div class="empty-state"><strong id="panel-status"></strong><p id="panel-detail"></p></div>
-    <p class="data-note">No sample scores, statistics or player records are being presented as real data.</p>
-  </section>
-</section>
-<section id="about" class="content-section about-section"><p class="eyebrow">OUR PROMISE</p><h2>Football belongs everywhere.</h2><p class="muted">GOALVEX is being built as a global football platform for match information, clubs, players, statistics and supporters.</p></section>
-</main>
-<footer class="site-footer"><a class="logo" href="#">GOAL<span>VEX</span></a><p>Every Match. Every Goal. Everywhere.</p><small>© <span id="current-year">2026</span> GOALVEX. All rights reserved.</small></footer>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="GOALVEX home"><span class="brand-mark">G</span><span>GOALVEX</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#discover">Discover</a><a href="#promise">Our promise</a>
+    </nav>
+    <a class="header-cta" href="#discover">Explore football <span aria-hidden="true">→</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">EVERY MATCH. EVERY GOAL. EVERYWHERE.</p>
+        <h1>Football brings<br><span>the world together.</span></h1>
+        <p class="hero-text">Follow the game, explore the clubs and players you love, and stay connected to football from anywhere.</p>
+        <a class="primary-button" href="#discover">Discover GOALVEX <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-panel" aria-label="GOALVEX platform preview">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="ball">⚽</div>
+        <div class="hero-panel-label">THE WORLD OF FOOTBALL</div>
+        <div class="hero-panel-bottom"><span>CLUBS</span><span>PLAYERS</span><span>MATCHES</span></div>
+      </div>
+    </section>
+
+    <section class="discover-section" id="discover">
+      <div class="section-heading">
+        <div><p class="eyebrow">GOALVEX DISCOVER</p><h2>Explore the game.</h2></div>
+        <p class="section-intro">Choose a section to explore. Verified football data will appear when reliable sources are connected.</p>
+      </div>
+
+      <div class="discover-grid">
+        <article class="feature-card">
+          <div class="card-top"><span class="card-icon">◷</span><span class="card-tag">MATCH CENTRE</span></div>
+          <h3>Fixtures &amp; Results</h3>
+          <p>Upcoming fixtures, completed matches and match information in one place.</p>
+          <button class="text-button" data-panel="fixtures">Explore fixtures <span>→</span></button>
+        </article>
+        <article class="feature-card">
+          <div class="card-top"><span class="card-icon">▥</span><span class="card-tag">PERFORMANCE</span></div>
+          <h3>Statistics</h3>
+          <p>Goals, assists, appearances and team performance figures from reliable sources.</p>
+          <button class="text-button" data-panel="statistics">Explore statistics <span>→</span></button>
+        </article>
+        <article class="feature-card">
+          <div class="card-top"><span class="card-icon">♧</span><span class="card-tag">FOOTBALL DIRECTORY</span></div>
+          <h3>Clubs &amp; Players</h3>
+          <p>Follow club profiles, squads and player profiles that matter to you.</p>
+          <button class="text-button" data-panel="clubs">Explore clubs <span>→</span></button>
+        </article>
+        <article class="feature-card">
+          <div class="card-top"><span class="card-icon">◇</span><span class="card-tag">FOOTBALL WORLD</span></div>
+          <h3>Competitions</h3>
+          <p>Discover leagues and tournaments from across the football world.</p>
+          <button class="text-button" data-panel="competitions">Explore competitions <span>→</span></button>
+        </article>
+      </div>
+      <p class="data-note"><span class="status-dot"></span> Data connection is being prepared. No invented scores, statistics or player records are shown.</p>
+    </section>
+
+    <section class="promise" id="promise">
+      <p class="eyebrow">OUR PROMISE</p>
+      <h2>Football belongs<br>everywhere.</h2>
+      <p>GOALVEX is being built as a global football platform for match information, clubs, players, statistics and supporters. Accuracy comes first: information will only be presented as verified when its source can be checked.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">G</span><span>GOALVEX</span></a><span>Every Match. Every Goal. Everywhere.</span><span>© <span id="year"></span> GOALVEX</span></footer>
+
+  <dialog class="info-dialog" id="info-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><p class="eyebrow">GOALVEX DISCOVER</p><button class="close-button" type="button" aria-label="Close panel">×</button></div>
+    <h2 id="dialog-title">Explore</h2>
+    <p class="dialog-description" id="dialog-description"></p>
+    <div class="dialog-status"><strong id="dialog-status-title">Verified data is not connected yet.</strong><p id="dialog-status-copy">This section will show information when a reliable, verifiable source is connected.</p></div>
+    <p class="dialog-footnote">No sample scores, statistics or player records are being presented as real data.</p>
+  </dialog>
 </body>
 </html>
