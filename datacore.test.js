@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   isISODate, isISODateTime, normalizeTeam, normalizePlayer,
   normalizeCompetition, normalizeFixture, normalizeResult
-} from "../datacore/index.js";
+} from "./index.js";
 
 const source = {
   name: "Example verified source",
