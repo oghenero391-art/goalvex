@@ -1,12 +1,17 @@
-import { requireId, requireText, optionalText, sourceMetadata } from "./data-validator.js";
+import { requireString, requireSource } from "./validation.js";
+
 const TYPES = new Set(["league", "cup", "international", "friendly", "other"]);
+
 export function normalizeCompetition(input) {
-  if (!input || typeof input !== "object") throw new TypeError("Competition must be an object.");
-  const competitionType = input.competitionType == null ? "other" : requireText(input.competitionType, "competitionType").toLowerCase();
-  if (!TYPES.has(competitionType)) throw new RangeError(`Unsupported competition type: ${competitionType}`);
+  if (!input || typeof input !== "object") throw new TypeError("competition must be an object");
+  const type = input.type ?? "other";
+  if (!TYPES.has(type)) throw new TypeError("competition.type is invalid");
   return {
-    id: requireId(input.id), name: requireText(input.name, "name"),
-    country: optionalText(input.country, "country"), competitionType,
-    seasonLabel: optionalText(input.seasonLabel, "seasonLabel"), ...sourceMetadata(input)
+    id: requireString(input.id, "competition.id"),
+    name: requireString(input.name, "competition.name"),
+    country: input.country == null ? null : requireString(input.country, "competition.country"),
+    type,
+    season: input.season == null ? null : requireString(input.season, "competition.season"),
+    source: requireSource(input.source)
   };
 }

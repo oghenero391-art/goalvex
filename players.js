@@ -1,15 +1,18 @@
-import { requireId, requireText, optionalText, optionalInteger, sourceMetadata } from "./data-validator.js";
+import { requireString, requireSafeInteger, requireSource } from "./validation.js";
+
 const POSITIONS = new Set(["goalkeeper", "defender", "midfielder", "forward", "unknown"]);
+
 export function normalizePlayer(input) {
-  if (!input || typeof input !== "object") throw new TypeError("Player must be an object.");
-  const position = input.position == null ? "unknown" : requireText(input.position, "position").toLowerCase();
-  if (!POSITIONS.has(position)) throw new RangeError(`Unsupported position: ${position}`);
+  if (!input || typeof input !== "object") throw new TypeError("player must be an object");
+  const position = input.position ?? "unknown";
+  if (!POSITIONS.has(position)) throw new TypeError("player.position is invalid");
   return {
-    id: requireId(input.id), fullName: requireText(input.fullName, "fullName"),
-    dateOfBirth: optionalText(input.dateOfBirth, "dateOfBirth"),
-    nationality: optionalText(input.nationality, "nationality"), position,
-    teamId: optionalText(input.teamId, "teamId"),
-    shirtNumber: optionalInteger(input.shirtNumber, "shirtNumber", 1, 99),
-    ...sourceMetadata(input)
+    id: requireString(input.id, "player.id"),
+    name: requireString(input.name, "player.name"),
+    teamId: input.teamId == null ? null : requireString(input.teamId, "player.teamId"),
+    position,
+    shirtNumber: input.shirtNumber == null ? null : requireSafeInteger(input.shirtNumber, "player.shirtNumber", 1),
+    dateOfBirth: input.dateOfBirth ?? null,
+    source: requireSource(input.source)
   };
 }

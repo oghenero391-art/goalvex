@@ -1,1 +1,13 @@
-On GitHub, open branch foundation/phase-1. Replace the existing root files index.html, script.js and styles.css with the matching files in this ZIP. Do not upload the ZIP itself and do not change any other files. The HTML references script.js?v=2 and styles.css?v=2 to avoid stale browser cache. After committing, wait for GitHub Pages to deploy, then reload the website.
+GOALVEX DataCore Stage 1 — upload instructions
+
+1. Open the GOALVEX GitHub repository.
+2. Select branch: foundation/phase-1.
+3. Create the folders and upload the files while preserving their paths:
+   - datacore/ (all JavaScript files inside)
+   - tests/datacore.test.js
+   - package.json
+   - schema.sql (replace the existing root schema.sql only after reviewing it)
+   - README.md (do not replace the repository's main README with this package README; keep this package README as datacore/README.md if preferred)
+4. Commit to foundation/phase-1, not main.
+
+This package is prepared for review. Do not deploy it to production until tests run successfully and the schema migration is reviewed against the current database.

@@ -1,15 +1,21 @@
-import { requireId, requireText, optionalText, requireIsoDateTime, sourceMetadata } from "./data-validator.js";
-const STATUSES = new Set(["scheduled", "live", "halftime", "completed", "postponed", "cancelled"]);
+import { requireString, requireISODateTime, requireSource } from "./validation.js";
+
+const STATUSES = new Set(["scheduled", "live", "halftime", "finished", "postponed", "cancelled", "unknown"]);
+
 export function normalizeFixture(input) {
-  if (!input || typeof input !== "object") throw new TypeError("Fixture must be an object.");
-  const status = input.status == null ? "scheduled" : requireText(input.status, "status").toLowerCase();
-  if (!STATUSES.has(status)) throw new RangeError(`Unsupported fixture status: ${status}`);
-  const homeTeamId = requireText(input.homeTeamId, "homeTeamId");
-  const awayTeamId = requireText(input.awayTeamId, "awayTeamId");
-  if (homeTeamId === awayTeamId) throw new RangeError("A team cannot play itself.");
+  if (!input || typeof input !== "object") throw new TypeError("fixture must be an object");
+  const status = input.status ?? "unknown";
+  if (!STATUSES.has(status)) throw new TypeError("fixture.status is invalid");
+  const homeTeamId = requireString(input.homeTeamId, "fixture.homeTeamId");
+  const awayTeamId = requireString(input.awayTeamId, "fixture.awayTeamId");
+  if (homeTeamId === awayTeamId) throw new TypeError("fixture teams must be different");
   return {
-    id: requireId(input.id), competitionId: optionalText(input.competitionId, "competitionId"),
-    homeTeamId, awayTeamId, kickoffAt: requireIsoDateTime(input.kickoffAt, "kickoffAt"),
-    status, venue: optionalText(input.venue, "venue"), ...sourceMetadata(input)
+    id: requireString(input.id, "fixture.id"),
+    competitionId: requireString(input.competitionId, "fixture.competitionId"),
+    homeTeamId,
+    awayTeamId,
+    kickoffAt: requireISODateTime(input.kickoffAt, "fixture.kickoffAt"),
+    status,
+    source: requireSource(input.source)
   };
 }
