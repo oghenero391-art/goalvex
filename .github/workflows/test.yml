@@ -1,0 +1,25 @@
+name: GOALVEX DataCore Tests
+
+on:
+  push:
+    branches:
+      - foundation/phase-1
+  pull_request:
+    branches:
+      - foundation/phase-1
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run DataCore tests
+        run: npm test
