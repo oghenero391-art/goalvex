@@ -7,9 +7,7 @@
 (() => {
   "use strict";
 
-  // Render backend URL will be added after deployment.
-  const API_BASE_URL =
-    "https://88ae68191960dfd0f06df3e208a2d170
+  const API_BASE_URL = "https://goalvex.onrender.com";
 
   async function getMatches(type = "live") {
     const allowed = ["live", "upcoming", "results"];
