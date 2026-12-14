@@ -81,9 +81,7 @@ function normalizeFixture(item) {
 
 async function fetchFootball(endpoint, params = {}) {
   if (!API_KEY) {
-    throw new Error(
-      "API_FOOTBALL_KEY is not configured."
-    );
+    throw new Error("API_FOOTBALL_KEY is not configured.");
   }
 
   const url = new URL(`${API_BASE}/${endpoint}`);
@@ -108,18 +106,13 @@ async function fetchFootball(endpoint, params = {}) {
 
   const data = await response.json();
 
-  if (
-    data.errors &&
-    Object.keys(data.errors).length > 0
-  ) {
+  if (data.errors && Object.keys(data.errors).length > 0) {
     console.error(
       "API-FOOTBALL DETAILS:",
       JSON.stringify(data.errors)
     );
 
-    throw new Error(
-      "Football provider rejected the request."
-    );
+    throw new Error("Football provider rejected the request.");
   }
 
   if (!Array.isArray(data.response)) {
@@ -128,9 +121,7 @@ async function fetchFootball(endpoint, params = {}) {
       JSON.stringify(data)
     );
 
-    throw new Error(
-      "Invalid football data response."
-    );
+    throw new Error("Invalid football data response.");
   }
 
   return data.response.map(normalizeFixture);
@@ -152,8 +143,11 @@ async function getMatches(type) {
   let matches = [];
 
   if (type === "live") {
+    const today = dateInLagos(0);
+
     const all = await fetchFootball("fixtures", {
-      live: "all",
+      from: today,
+      to: today,
       timezone: TIMEZONE
     });
 
@@ -257,7 +251,6 @@ const server = http.createServer(async (req, res) => {
 
   try {
     const type = url.searchParams.get("type") || "live";
-
     const matches = await getMatches(type);
 
     return sendJson(res, 200, {
