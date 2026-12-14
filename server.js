@@ -4,8 +4,10 @@ import { URL } from "node:url";
 
 const PORT = Number(process.env.PORT || 10000);
 const API_KEY = process.env.API_FOOTBALL_KEY;
+
 const ALLOWED_ORIGIN =
-  process.env.GOALVEX_ORIGIN || "https://oghenero391-art.github.io";
+  process.env.GOALVEX_ORIGIN ||
+  "https://oghenero391-art.github.io";
 
 const API_BASE = "https://v3.football.api-sports.io";
 const TIMEZONE = "Africa/Lagos";
@@ -79,7 +81,9 @@ function normalizeFixture(item) {
 
 async function fetchFootball(endpoint, params = {}) {
   if (!API_KEY) {
-    throw new Error("API_FOOTBALL_KEY is not configured.");
+    throw new Error(
+      "API_FOOTBALL_KEY is not configured."
+    );
   }
 
   const url = new URL(`${API_BASE}/${endpoint}`);
@@ -108,11 +112,25 @@ async function fetchFootball(endpoint, params = {}) {
     data.errors &&
     Object.keys(data.errors).length > 0
   ) {
-    throw new Error("Football provider rejected the request.");
+    console.error(
+      "API-FOOTBALL DETAILS:",
+      JSON.stringify(data.errors)
+    );
+
+    throw new Error(
+      "Football provider rejected the request."
+    );
   }
 
   if (!Array.isArray(data.response)) {
-    throw new Error("Invalid football data response.");
+    console.error(
+      "API-FOOTBALL INVALID RESPONSE:",
+      JSON.stringify(data)
+    );
+
+    throw new Error(
+      "Invalid football data response."
+    );
   }
 
   return data.response.map(normalizeFixture);
@@ -250,7 +268,10 @@ const server = http.createServer(async (req, res) => {
     });
 
   } catch (error) {
-    console.error("GOALVEX API error:", error.message);
+    console.error(
+      "GOALVEX API error:",
+      error.message
+    );
 
     return sendJson(res, 502, {
       success: false,
@@ -260,5 +281,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`GOALVEX API running on port ${PORT}`);
+  console.log(
+    `GOALVEX API running on port ${PORT}`
+  );
 });
