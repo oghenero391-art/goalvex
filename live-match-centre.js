@@ -18,9 +18,7 @@
   const style = document.createElement("style");
 
   style.textContent = `
-    .gvm-centre {
-      color: #f0f5f0;
-    }
+    .gvm-centre { color: #f0f5f0; }
 
     .gvm-tabs {
       display: flex;
@@ -69,9 +67,7 @@
       font-weight: 700;
     }
 
-    .gvm-team:last-child {
-      text-align: right;
-    }
+    .gvm-team:last-child { text-align: right; }
 
     .gvm-score {
       font-size: 22px;
@@ -91,11 +87,6 @@
       border-radius: 15px;
       color: #aab8ad;
       line-height: 1.7;
-    }
-
-    .gvm-live-label {
-      color: #75e98c;
-      font-weight: 800;
     }
 
     .gvm-refresh {
@@ -153,11 +144,11 @@
 
       button.type = "button";
       button.classList.toggle("active", activeTab === id);
-      button.setAttribute("aria-pressed", String(activeTab === id));
 
       button.addEventListener("click", () => {
+        if (activeTab === id) return;
+
         activeTab = id;
-        render();
         loadMatches();
       });
 
@@ -166,27 +157,13 @@
 
     panel.appendChild(tabs);
 
-    const filtered = matches.filter(match => {
-      const status = String(match.status || "").toLowerCase();
-
-      if (activeTab === "live") {
-        return status === "live" || status === "halftime";
-      }
-
-      if (activeTab === "upcoming") {
-        return status === "scheduled" || status === "upcoming";
-      }
-
-      return status === "finished";
-    });
-
     if (loading) {
       panel.appendChild(
         createElement("div", "gvm-empty", "Loading football matches...")
       );
-    } else if (!filtered.length) {
+    } else if (!matches.length) {
       const messages = {
-        live: "No live matches are currently available from the connected football data source.",
+        live: "No live matches are currently available.",
         upcoming: "No upcoming fixtures are currently available.",
         results: "No completed match results are currently available."
       };
@@ -195,7 +172,7 @@
         createElement("div", "gvm-empty", messages[activeTab])
       );
     } else {
-      filtered.forEach(match => {
+      matches.forEach(match => {
         const card = createElement("article", "gvm-match");
 
         const competition = createElement(
@@ -218,27 +195,35 @@
           match.awayTeam || "Away team"
         );
 
+        const validScore =
+          Number.isInteger(match.homeScore) &&
+          Number.isInteger(match.awayScore);
+
         const score = createElement(
           "span",
           "gvm-score",
-          Number.isInteger(match.homeScore) &&
-          Number.isInteger(match.awayScore)
+          validScore
             ? `${match.homeScore} - ${match.awayScore}`
             : "VS"
         );
 
+        let timeText = match.statusCode || "";
+
+        if (match.minute !== null && match.minute !== undefined) {
+          timeText = `${match.minute}'`;
+        } else if (match.kickoff) {
+          timeText = new Date(match.kickoff).toLocaleString();
+        }
+
         const time = createElement(
           "div",
           "gvm-time",
-          match.minute
-            ? `${match.minute}'`
-            : match.kickoff
-              ? new Date(match.kickoff).toLocaleString()
-              : match.status || "Match information"
+          timeText
         );
 
         teams.append(home, score, away);
         card.append(competition, teams, time);
+
         panel.appendChild(card);
       });
     }
@@ -258,7 +243,7 @@
       createElement(
         "p",
         "gvm-note",
-        "GOALVEX uses connected football data sources. Scores are not invented. Live video is available only through authorized broadcasters."
+        "GOALVEX uses connected football data sources. Scores are not invented. Live video requires authorized broadcasters."
       )
     );
   }
@@ -270,22 +255,23 @@
 
     if (!provider || typeof provider.getMatches !== "function") {
       matches = [];
-      loading = false;
       render();
       return;
     }
 
     loading = true;
+    matches = [];
     render();
 
     try {
-      const data = await provider.getMatches();
+      const data = await provider.getMatches(activeTab);
 
       matches = Array.isArray(data) ? data : [];
 
     } catch (error) {
-      console.error("GOALVEX match loading error:", error);
+      console.error("GOALVEX match error:", error);
       matches = [];
+
     } finally {
       loading = false;
       render();
@@ -314,20 +300,14 @@
     }
 
     if (statusCopy) {
-      statusCopy.textContent =
-        "Your worldwide football destination.";
+      statusCopy.textContent = "Your worldwide football destination.";
     }
 
-    if (records) {
-      records.replaceChildren(panel);
-    }
+    if (records) records.replaceChildren(panel);
 
-    if (!dialog.open) {
-      dialog.showModal();
-    }
+    if (!dialog.open) dialog.showModal();
 
     activeTab = "live";
-    render();
     loadMatches();
 
   }, true);
